@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Manage Categories{% endblock %}
+{% block content %}
+<div class="container my-5" style="max-width: 700px;">
+  <h2 class="mb-4 fw-bold text-primary" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Manage Categories</h2>
+  <form method="POST" class="mb-4" novalidate>
+    <div class="input-group shadow-sm rounded">
+      <input name="name" class="form-control fs-5" placeholder="New Category" required style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+      <button type="submit" class="btn btn-primary fw-bold fs-5">Add Category</button>
+    </div>
+  </form>
+
+  <table class="table table-hover align-middle shadow-sm rounded" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <thead class="table-light">
+      <tr>
+        <th class="fw-semibold fs-5">Name</th>
+        <th class="fw-semibold fs-5">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for cat in categories %}
+      <tr>
+        <td class="fs-5">{{ cat.name }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('delete_category', cat_id=cat.id) }}" style="display:inline;">
+            <button class="btn btn-danger btn-sm fw-semibold" onclick="return confirm('Delete?');">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+          
+
+
+

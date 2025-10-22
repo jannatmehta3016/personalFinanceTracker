@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Import Transactions{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 500px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <h2 class="mb-4 text-primary fw-bold d-flex align-items-center">
+    <i class="bi bi-file-earmark-arrow-up-fill me-2"></i> Import Transactions from CSV
+  </h2>
+  <form method="POST" enctype="multipart/form-data" novalidate>
+    <div class="mb-4">
+      <label for="csvFile" class="form-label fw-semibold">
+        <i class="bi bi-file-earmark-text me-1"></i> Choose CSV File
+      </label>
+      <input type="file" id="csvFile" name="file" accept=".csv" required class="form-control form-control-lg">
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold d-flex align-items-center justify-content-center gap-2">
+      <i class="bi bi-upload"></i> Import
+    </button>
+  </form>
+
+  {% if errors %}
+  <div class="alert alert-danger mt-4" role="alert">
+    <strong>Errors:</strong>
+    <ul>
+      {% for error in errors %}
+      <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Bootstrap Icons CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+{% endblock %}
